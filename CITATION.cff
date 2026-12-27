@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Milnor K_2 Symbol-Length Lower Bound on Complex Function Fields and Generic Matrix Rank"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+date-released: 2026-12-27
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+repository-code: "https://github.com/TWildberger/milnor-k2-symbol-length-and-matrix-generic-rank"

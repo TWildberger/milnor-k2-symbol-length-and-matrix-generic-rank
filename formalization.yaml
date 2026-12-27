@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: "Milnor K_2 Symbol-Length Lower Bound on Complex Function Fields and Generic Matrix Rank"
+  description: >-
+    Stock-Mathlib Lean 4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) formalization resolving
+    two uncontested theorems from google-deepmind/formal-conjectures with 0 sorrys (outside
+    Challenge.lean stubs), 0 native_decide, and standard Lean axioms ([propext, Classical.choice,
+    Quot.sound]):
+    (1) SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_ge (Becher-Hoffmann
+    2004, Proposition 4.5 / Nakayama): for m >= 1 and every prime p, every bound k on the symbol
+    length of K^M_2(C(x_1, ..., x_m))/p satisfies m - 1 <= k, proved directly on RingQuot
+    (MilnorK.Rel F p) without Brauer groups or Laurent completions via minimum-lexicographic tail
+    valuations, univariate C[X] leading-slice (X - j)-adic multiplicities, a characteristic-free
+    4-case lex-ultrametric Steinberg law (including p = 2), a truncated graded ZMod p algebra lift,
+    and 4-block Rank-Nullity (2*(m - 1) <= 2*k); and
+    (2) Arxiv.0805.3777.isGenericRank_matrix (Friedland 2012): the generic CP-rank of complex
+    m x n 2-tensors (Holor C [m, n]) equals min(m, n).
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+classification:
+  arxiv:
+  - math.KT
+  - math.NT
+  - math.AG
+  - cs.CC
+  msc2020:
+  - '19D45'
+  - '12G05'
+  - '15A69'
+  - '68V20'
+sources:
+- title: "Symbol lengths in Milnor K-theory"
+  authors:
+  - Karim Johannes Becher
+  - Detlev W. Hoffmann
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.4310/HHA.2004.v6.n1.a3
+  location: "Homology, Homotopy and Applications 6(1) (2004), 17-31, Proposition 4.5"
+  note: >-
+    Establishes the lower bound m - 1 on the symbol length of K^M_2(C(x_1, ..., x_m))/p.
+- title: "Algebraic K-theory and quadratic forms"
+  authors:
+  - John Milnor
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1007/BF01425486
+  location: "Inventiones Mathematicae 9 (1970), 318-344"
+  note: >-
+    Defines Milnor K-theory K^M_*(F) modulo Steinberg relations and tame valuation homomorphisms.
+- title: "On the generic and typical ranks of 3-tensors"
+  authors:
+  - Shmuel Friedland
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1016/j.laa.2011.05.008
+  location: "Linear Algebra and its Applications 436(3) (2012), 478-497 (arXiv:0805.3777)"
+  note: >-
+    Defines generic CP-rank via open dense subsets of tensor space and records the 2-tensor case min(m, n).
+- title: "Formal Conjectures: SymbolLengthMilnorKTheory.lean and Arxiv/0805.3777/TensorRank.lean"
+  authors:
+  - The Formal Conjectures Authors
+  type: repository
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures
+  note: >-
+    Upstream Lean 4 problem statements for symbol_length_problem.variants.degree_two_ge and
+    Arxiv.0805.3777.isGenericRank_matrix.
+status:
+  scope: >-
+    Complete stock-Mathlib Lean 4.36.0 proofs of both theorems declared in comparator.json
+    (0 sorrys outside Challenge.lean stubs, 0 native_decide, standard axioms only).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    - GPT-6.3 Astra
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger, clean-room stock-Mathlib Lean 4.36.0 proofs were
+      developed and verified via Audit.lean (exact Challenge == Solution kernel Expr parity),
+      leanchecker --fresh, negative-mutation rejection checks, and Python -O algebraic oracles.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed by Tyler Wildberger against Becher-Hoffmann (2004), Milnor (1970), Friedland (2012),
+    and upstream google-deepmind/formal-conjectures snapshots.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: SymbolLengthMilnorKTheory
+  statements:
+  - source: "Becher & Hoffmann (2004) Proposition 4.5 degree-2 symbol-length lower bound m - 1 <= k"
+    lean: SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_ge
+    module: Solution
+    status: proved
+    note: "Proves m - 1 <= k for all m >= 1 and all primes p on MvRatFunc (Fin m) C."
+  - source: "Friedland (2012) 2-tensor generic CP-rank min(m, n)"
+    lean: "Arxiv.«0805.3777».isGenericRank_matrix"
+    module: Solution
+    status: proved
+    note: "Proves IsGenericRank [m, n] (min m n) for all m, n : N over Holor C [m, n]."
+acknowledgements: >-
+  Lean 4, Mathlib, Google DeepMind Formal Conjectures, Karim Johannes Becher, Detlev W. Hoffmann,
+  John Milnor, and Shmuel Friedland.
